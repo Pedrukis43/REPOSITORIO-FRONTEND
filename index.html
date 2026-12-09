@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipaje | RutaMaya</title>
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <header class="encabezado">
+      <div class="contenedor barra">
+        <a class="marca" href="#equipaje">
+          <span class="marca-icono" aria-hidden="true"></span>
+          <span>RutaMaya</span>
+        </a>
+        <nav class="menu" aria-label="Módulos de la terminal">
+          <a href="#corridas" data-modulo="corridas">Corridas</a>
+          <a href="#boletos" data-modulo="boletos">Boletos</a>
+          <a href="#operacion" data-modulo="operacion">Conductores y andenes</a>
+          <a href="#equipaje" data-modulo="equipaje" aria-current="page">Equipaje</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="contenedor" tabindex="-1">
+      <section data-panel="equipaje" aria-labelledby="titulo-equipaje">
+        <div class="introduccion">
+          <h1 id="titulo-equipaje">Equipaje</h1>
+          <p>Documenta piezas por boleto, emite su talón y registra la entrega al pasajero.</p>
+        </div>
+        <div class="formularios">
+          <section class="tarjeta" aria-labelledby="titulo-registro">
+            <h2 id="titulo-registro">Documentar pieza</h2>
+            <form id="form-registro">
+              <div class="campo">
+                <label for="registro-boleto">ID del boleto</label>
+                <input id="registro-boleto" name="id_boleto" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="registro-descripcion">Descripción</label>
+                <textarea id="registro-descripcion" name="descripcion" rows="2" maxlength="255" placeholder="Ej. Maleta negra con etiqueta roja" required></textarea>
+              </div>
+              <div class="campo">
+                <label for="registro-peso">Peso (kg)</label>
+                <input id="registro-peso" name="peso" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" required>
+              </div>
+              <button class="boton" type="submit">Documentar equipaje</button>
+            </form>
+            <p id="mensaje-registro" class="mensaje" role="status"></p>
+            <div id="resultado-registro" class="resultado" hidden>
+              <div class="encabezado-resultado">
+                <h3>Talón de equipaje</h3>
+                <button id="copiar-talon" class="boton texto" type="button">Copiar talón</button>
+              </div>
+              <code id="talon-emitido" class="talon"></code>
+              <dl class="datos-resultado">
+                <div>
+                  <dt>ID de equipaje</dt>
+                  <dd id="pieza-registrada"></dd>
+                </div>
+                <div>
+                  <dt>Corrida</dt>
+                  <dd id="corrida-registrada"></dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="tarjeta" aria-labelledby="titulo-estado">
+            <h2 id="titulo-estado">Actualizar estado</h2>
+            <form id="form-estado">
+              <div class="campo">
+                <label for="estado-equipaje">ID de equipaje</label>
+                <input id="estado-equipaje" name="id_equipaje" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="estado-nuevo">Nuevo estado</label>
+                <select id="estado-nuevo" name="estado" required>
+                  <option value="">Selecciona un estado</option>
+                  <option value="EN_TRANSITO">En tránsito</option>
+                  <option value="DESCARGADO">Descargado</option>
+                  <option value="ENTREGADO">Entregado</option>
+                </select>
+              </div>
+              <fieldset id="campos-entrega" class="entrega" hidden disabled>
+                <legend>Validar la entrega</legend>
+                <div class="campo">
+                  <label for="entrega-talon">Código del talón</label>
+                  <input id="entrega-talon" name="talon" type="text" autocomplete="off" spellcheck="false" required>
+                </div>
+                <div class="campo">
+                  <label for="entrega-fecha">Fecha y hora local de entrega</label>
+                  <input id="entrega-fecha" name="fecha_entrega" type="datetime-local" required>
+                </div>
+              </fieldset>
+              <div class="campo">
+                <label for="estado-observacion">Observación <span>(opcional)</span></label>
+                <textarea id="estado-observacion" name="observacion" rows="2" maxlength="255"></textarea>
+              </div>
+              <button class="boton" type="submit">Guardar estado</button>
+            </form>
+            <p id="mensaje-estado" class="mensaje" role="status"></p>
+          </section>
+        </div>
+      </section>
+
+      <section data-panel="corridas" aria-labelledby="titulo-corridas" hidden>
+        <div class="introduccion">
+          <h1 id="titulo-corridas">Corridas</h1>
+          <p>Pantalla pendiente de integración.</p>
+        </div>
+      </section>
+      <section data-panel="boletos" aria-labelledby="titulo-boletos" hidden>
+        <div class="introduccion">
+          <h1 id="titulo-boletos">Boletos</h1>
+          <p>Pantalla pendiente de integración.</p>
+        </div>
+      </section>
+      <section data-panel="operacion" aria-labelledby="titulo-operacion" hidden>
+        <div class="introduccion">
+          <h1 id="titulo-operacion">Conductores y andenes</h1>
+          <p>Pantalla pendiente de integración.</p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
