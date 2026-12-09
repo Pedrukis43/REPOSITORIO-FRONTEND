@@ -107,7 +107,67 @@
       <section data-panel="corridas" aria-labelledby="titulo-corridas" hidden>
         <div class="introduccion">
           <h1 id="titulo-corridas">Corridas</h1>
-          <p>Pantalla pendiente de integración.</p>
+          <p>Programa corridas sobre una ruta y cancélalas liberando sus boletos, asignaciones y equipaje.</p>
+        </div>
+        <div class="formularios">
+          <section class="tarjeta" aria-labelledby="titulo-programar">
+            <h2 id="titulo-programar">Programar corrida</h2>
+            <form id="form-programar">
+              <div class="campo">
+                <label for="programar-ruta">ID de la ruta</label>
+                <input id="programar-ruta" name="id_ruta" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="programar-servicio">Tipo de servicio</label>
+                <select id="programar-servicio" name="tipo_servicio" required>
+                  <option value="">Selecciona un servicio</option>
+                  <option value="ECONOMICO">Económico</option>
+                  <option value="PRIMERA_CLASE">Primera clase</option>
+                  <option value="EJECUTIVO">Ejecutivo</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="programar-salida">Fecha y hora de salida</label>
+                <input id="programar-salida" name="salida" type="datetime-local" required>
+              </div>
+              <button class="boton" type="submit">Programar corrida</button>
+            </form>
+            <p id="mensaje-programar" class="mensaje" role="status"></p>
+            <div id="resultado-corrida" class="resultado" hidden>
+              <h3>Itinerario de la corrida</h3>
+              <dl class="datos-resultado">
+                <div>
+                  <dt>ID de corrida</dt>
+                  <dd id="corrida-id"></dd>
+                </div>
+                <div>
+                  <dt>Estado</dt>
+                  <dd id="corrida-estado"></dd>
+                </div>
+                <div>
+                  <dt>Salida</dt>
+                  <dd id="corrida-salida"></dd>
+                </div>
+                <div>
+                  <dt>Llegada</dt>
+                  <dd id="corrida-llegada"></dd>
+                </div>
+              </dl>
+              <ol id="corrida-escalas"></ol>
+            </div>
+          </section>
+
+          <section class="tarjeta" aria-labelledby="titulo-cancelar">
+            <h2 id="titulo-cancelar">Cancelar corrida</h2>
+            <form id="form-cancelar">
+              <div class="campo">
+                <label for="cancelar-corrida">ID de corrida</label>
+                <input id="cancelar-corrida" name="id_corrida" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <button class="boton" type="submit">Cancelar corrida</button>
+            </form>
+            <p id="mensaje-cancelar" class="mensaje" role="status"></p>
+          </section>
         </div>
       </section>
       <section data-panel="boletos" aria-labelledby="titulo-boletos" hidden>

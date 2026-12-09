@@ -1,5 +1,6 @@
 import './estilos.css';
 import './equipaje.js';
+import './corridas.js';
 
 const enlaces = document.querySelectorAll('[data-modulo]');
 const paneles = document.querySelectorAll('[data-panel]');
