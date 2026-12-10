@@ -28,3 +28,19 @@ export function mostrarMensaje(elemento, texto, tipo = 'info') {
   elemento.dataset.tipo = tipo;
   elemento.textContent = texto;
 }
+
+export function prepararEnvio(formulario, mensaje, guardar) {
+  const boton = formulario.querySelector('button[type="submit"]');
+  formulario.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    boton.disabled = true;
+    mostrarMensaje(mensaje, 'Guardando…');
+    try {
+      await guardar(new FormData(formulario));
+    } catch (error) {
+      mostrarMensaje(mensaje, error.message, 'error');
+    } finally {
+      boton.disabled = false;
+    }
+  });
+}

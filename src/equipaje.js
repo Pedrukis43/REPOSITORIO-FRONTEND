@@ -1,4 +1,4 @@
-import { mostrarMensaje, solicitarApi } from './api.js';
+import { mostrarMensaje, prepararEnvio, solicitarApi } from './api.js';
 
 const registro = document.querySelector('#form-registro');
 const estado = document.querySelector('#form-estado');
@@ -18,22 +18,6 @@ function mostrarCamposEntrega() {
 
 nuevoEstado.addEventListener('change', mostrarCamposEntrega);
 mostrarCamposEntrega();
-
-function prepararEnvio(formulario, mensaje, guardar) {
-  const boton = formulario.querySelector('button[type="submit"]');
-  formulario.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    boton.disabled = true;
-    mostrarMensaje(mensaje, 'Guardando…');
-    try {
-      await guardar(new FormData(formulario));
-    } catch (error) {
-      mostrarMensaje(mensaje, error.message, 'error');
-    } finally {
-      boton.disabled = false;
-    }
-  });
-}
 
 prepararEnvio(registro, mensajeRegistro, async (campos) => {
   resultadoRegistro.hidden = true;

@@ -1,4 +1,4 @@
-import { mostrarMensaje, solicitarApi } from './api.js';
+import { mostrarMensaje, prepararEnvio, solicitarApi } from './api.js';
 
 const programar = document.querySelector('#form-programar');
 const cancelar = document.querySelector('#form-cancelar');
@@ -6,22 +6,6 @@ const mensajeProgramar = document.querySelector('#mensaje-programar');
 const mensajeCancelar = document.querySelector('#mensaje-cancelar');
 const resultado = document.querySelector('#resultado-corrida');
 const escalas = document.querySelector('#corrida-escalas');
-
-function prepararEnvio(formulario, mensaje, guardar) {
-  const boton = formulario.querySelector('button[type="submit"]');
-  formulario.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    boton.disabled = true;
-    mostrarMensaje(mensaje, 'Guardando…');
-    try {
-      await guardar(new FormData(formulario));
-    } catch (error) {
-      mostrarMensaje(mensaje, error.message, 'error');
-    } finally {
-      boton.disabled = false;
-    }
-  });
-}
 
 function mostrarCorrida(corrida) {
   document.querySelector('#corrida-id').textContent = corrida.id_corrida;
@@ -56,7 +40,5 @@ prepararEnvio(programar, mensajeProgramar, async (campos) => {
 prepararEnvio(cancelar, mensajeCancelar, async (campos) => {
   const corrida = await solicitarApi('/corridas/' + campos.get('id_corrida') + '/cancelar', { metodo: 'PATCH' });
   mostrarCorrida(corrida);
-  mostrarMensaje(mensajeCancelar,
-    'Corrida ' + corrida.id_corrida + ' cancelada. Se cancelaron sus boletos, se liberaron conductor, unidad y andén, y su equipaje quedó pendiente de devolución.',
-    'exito');
+  mostrarMensaje(mensajeCancelar, 'Corrida ' + corrida.id_corrida + ' cancelada.', 'exito');
 });

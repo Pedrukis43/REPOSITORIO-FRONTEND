@@ -107,7 +107,7 @@
       <section data-panel="corridas" aria-labelledby="titulo-corridas" hidden>
         <div class="introduccion">
           <h1 id="titulo-corridas">Corridas</h1>
-          <p>Programa corridas sobre una ruta y cancélalas liberando sus boletos, asignaciones y equipaje.</p>
+          <p>Programa corridas sobre una ruta y cancela las corridas existentes.</p>
         </div>
         <div class="formularios">
           <section class="tarjeta" aria-labelledby="titulo-programar">
@@ -173,7 +173,110 @@
       <section data-panel="boletos" aria-labelledby="titulo-boletos" hidden>
         <div class="introduccion">
           <h1 id="titulo-boletos">Boletos</h1>
-          <p>Pantalla pendiente de integración.</p>
+          <p>Emite boletos por tramo en una corrida programada y cambia el asiento de un boleto existente.</p>
+        </div>
+        <div class="formularios">
+          <section class="tarjeta" aria-labelledby="titulo-venta">
+            <h2 id="titulo-venta">Emitir boleto</h2>
+            <form id="form-venta">
+              <div class="campo">
+                <label for="venta-corrida">ID de corrida</label>
+                <input id="venta-corrida" name="id_corrida" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="venta-pasajero">Nombre del pasajero</label>
+                <input id="venta-pasajero" name="nombre_pasajero" type="text" maxlength="120" required>
+              </div>
+              <div class="campo">
+                <label for="venta-asiento">ID de asiento</label>
+                <input id="venta-asiento" name="id_asiento" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="venta-origen">Número de escala de origen</label>
+                <input id="venta-origen" name="orden_escala_origen" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="venta-destino">Número de escala de destino</label>
+                <input id="venta-destino" name="orden_escala_destino" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <button class="boton" type="submit">Emitir boleto</button>
+            </form>
+            <p id="mensaje-venta" class="mensaje" role="status"></p>
+            <div id="resultado-boleto" class="resultado" hidden>
+              <h3>Boleto emitido</h3>
+              <dl class="datos-resultado">
+                <div>
+                  <dt>ID de boleto</dt>
+                  <dd id="boleto-id"></dd>
+                </div>
+                <div>
+                  <dt>Corrida</dt>
+                  <dd id="boleto-corrida"></dd>
+                </div>
+                <div>
+                  <dt>Asiento</dt>
+                  <dd id="boleto-asiento"></dd>
+                </div>
+                <div>
+                  <dt>Tramo</dt>
+                  <dd id="boleto-tramo"></dd>
+                </div>
+                <div>
+                  <dt>Estado</dt>
+                  <dd id="boleto-estado"></dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="tarjeta" aria-labelledby="titulo-cambio">
+            <h2 id="titulo-cambio">Cambiar asiento</h2>
+            <form id="form-cambio">
+              <div class="campo">
+                <label for="cambiar-boleto">ID de boleto</label>
+                <input id="cambiar-boleto" name="id_boleto" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="cambiar-asiento">ID del nuevo asiento</label>
+                <input id="cambiar-asiento" name="id_asiento" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="cambiar-origen">Nuevo número de escala de origen <span>(opcional)</span></label>
+                <input id="cambiar-origen" name="orden_escala_origen" type="number" min="1" max="2147483647" step="1" inputmode="numeric">
+              </div>
+              <div class="campo">
+                <label for="cambiar-destino">Nuevo número de escala de destino <span>(opcional)</span></label>
+                <input id="cambiar-destino" name="orden_escala_destino" type="number" min="1" max="2147483647" step="1" inputmode="numeric">
+              </div>
+              <button class="boton" type="submit">Guardar cambio</button>
+            </form>
+            <p id="mensaje-cambio" class="mensaje" role="status"></p>
+            <div id="resultado-cambio" class="resultado" hidden>
+              <h3>Boleto actualizado</h3>
+              <dl class="datos-resultado">
+                <div>
+                  <dt>ID de boleto</dt>
+                  <dd id="cambio-id"></dd>
+                </div>
+                <div>
+                  <dt>Corrida</dt>
+                  <dd id="cambio-corrida"></dd>
+                </div>
+                <div>
+                  <dt>Asiento</dt>
+                  <dd id="cambio-asiento"></dd>
+                </div>
+                <div>
+                  <dt>Tramo</dt>
+                  <dd id="cambio-tramo"></dd>
+                </div>
+                <div>
+                  <dt>Estado</dt>
+                  <dd id="cambio-estado"></dd>
+                </div>
+              </dl>
+            </div>
+          </section>
         </div>
       </section>
       <section data-panel="operacion" aria-labelledby="titulo-operacion" hidden>
