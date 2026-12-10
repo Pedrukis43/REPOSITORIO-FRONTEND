@@ -2,6 +2,7 @@ import './estilos.css';
 import './equipaje.js';
 import './corridas.js';
 import './boletos.js';
+import './operacion.js';
 
 const enlaces = document.querySelectorAll('[data-modulo]');
 const paneles = document.querySelectorAll('[data-panel]');

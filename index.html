@@ -282,7 +282,118 @@
       <section data-panel="operacion" aria-labelledby="titulo-operacion" hidden>
         <div class="introduccion">
           <h1 id="titulo-operacion">Conductores y andenes</h1>
-          <p>Pantalla pendiente de integración.</p>
+          <p>Asigna un conductor a una corrida y reserva un andén para una de sus escalas.</p>
+        </div>
+        <div class="formularios">
+          <section class="tarjeta" aria-labelledby="titulo-asignar-conductor">
+            <h2 id="titulo-asignar-conductor">Asignar conductor</h2>
+            <form id="form-asignar-conductor">
+              <div class="campo">
+                <label for="conductor-corrida">ID de corrida</label>
+                <input id="conductor-corrida" name="id_corrida" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="conductor-id">ID de conductor</label>
+                <input id="conductor-id" name="id_conductor" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="conductor-rol">Rol del conductor</label>
+                <select id="conductor-rol" name="rol" required>
+                  <option value="">Selecciona un rol</option>
+                  <option value="TITULAR">Titular</option>
+                  <option value="RELEVO">Relevo</option>
+                </select>
+              </div>
+              <button class="boton" type="submit">Asignar conductor</button>
+            </form>
+            <p id="mensaje-conductor" class="mensaje" role="status"></p>
+            <div id="resultado-conductor" class="resultado" hidden>
+              <h3>Asignación de conductor</h3>
+              <dl class="datos-resultado">
+                <div>
+                  <dt>ID de asignación</dt>
+                  <dd id="asignacion-conductor-id"></dd>
+                </div>
+                <div>
+                  <dt>Corrida</dt>
+                  <dd id="asignacion-conductor-corrida"></dd>
+                </div>
+                <div>
+                  <dt>Conductor</dt>
+                  <dd id="asignacion-conductor-conductor"></dd>
+                </div>
+                <div>
+                  <dt>Rol</dt>
+                  <dd id="asignacion-conductor-rol"></dd>
+                </div>
+                <div>
+                  <dt>Estado</dt>
+                  <dd id="asignacion-conductor-estado"></dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="tarjeta" aria-labelledby="titulo-asignar-anden">
+            <h2 id="titulo-asignar-anden">Reservar andén</h2>
+            <form id="form-asignar-anden">
+              <div class="campo">
+                <label for="anden-corrida">ID de corrida</label>
+                <input id="anden-corrida" name="id_corrida" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="anden-id">ID de andén</label>
+                <input id="anden-id" name="id_anden" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="anden-escala">Número de escala</label>
+                <input id="anden-escala" name="orden_escala" type="number" min="1" max="2147483647" step="1" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="anden-inicio">Inicio programado</label>
+                <input id="anden-inicio" name="hora_inicio_prog" type="datetime-local" required>
+              </div>
+              <div class="campo">
+                <label for="anden-fin">Fin programado</label>
+                <input id="anden-fin" name="hora_fin_prog" type="datetime-local" required>
+              </div>
+              <button class="boton" type="submit">Reservar andén</button>
+            </form>
+            <p id="mensaje-anden" class="mensaje" role="status"></p>
+            <div id="resultado-anden" class="resultado" hidden>
+              <h3>Reserva de andén</h3>
+              <dl class="datos-resultado">
+                <div>
+                  <dt>ID de reserva</dt>
+                  <dd id="asignacion-anden-id"></dd>
+                </div>
+                <div>
+                  <dt>Corrida</dt>
+                  <dd id="asignacion-anden-corrida"></dd>
+                </div>
+                <div>
+                  <dt>Andén</dt>
+                  <dd id="asignacion-anden-anden"></dd>
+                </div>
+                <div>
+                  <dt>Escala</dt>
+                  <dd id="asignacion-anden-escala"></dd>
+                </div>
+                <div>
+                  <dt>Inicio programado</dt>
+                  <dd id="asignacion-anden-inicio"></dd>
+                </div>
+                <div>
+                  <dt>Fin programado</dt>
+                  <dd id="asignacion-anden-fin"></dd>
+                </div>
+                <div>
+                  <dt>Estado</dt>
+                  <dd id="asignacion-anden-estado"></dd>
+                </div>
+              </dl>
+            </div>
+          </section>
         </div>
       </section>
     </main>

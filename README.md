@@ -29,4 +29,4 @@ const corrida = await solicitarApi('/corridas', {
 - **Corridas.** Formularios para programar y cancelar, con el itinerario de la respuesta.
 - **Equipaje.** Formularios para documentar una pieza, copiar su talón y actualizar su estado.
 - **Boletos.** Formularios para emitir boletos en una corrida programada y cambiar el asiento de un boleto existente.
-- **Conductores y andenes.** Panel pendiente de integración.
+- **Conductores y andenes.** Formularios para asignar conductor titular o de relevo y reservar un andén por escala y horario.
